@@ -1,0 +1,46 @@
+diff --git a/arch/arm/boot/dts/am335x-boneblack-orig.dts b/arch/arm/boot/dts/am335x-boneblack.dts
+index ea205b720764..4abeb93a9f8b 100644
+--- a/arch/arm/boot/dts/am335x-boneblack-orig.dts
++++ b/arch/arm/boot/dts/am335x-boneblack.dts
+@@ -178,3 +178,41 @@ &gpio3 {
+ &baseboard_eeprom {
+ 	vcc-supply = <&ldo4_reg>;
+ };
++
++
++&am33xx_pinmux {
++	bb_ili9341_spi1_pins: pinmux_bb_ili9341_spi1_pins {
++		pinctrl-single,pins = <
++			0x190 0x33
++			0x194 0x33
++			0x198 0x13
++			0x19c 0x13
++			0x1a4 0x17
++			0x1ac 0x17
++		>;
++	};
++};
++
++&mcasp0 {
++	status = "disabled";
++};
++
++&spi1 {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&bb_ili9341_spi1_pins>;
++
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	ili9341@0 {
++		compatible ="ilitek,ili9341";
++		reg = <0>;
++		spi-max-frequency = <8000000>;
++		dc-gpios = <&gpio3 19 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&gpio3 21 GPIO_ACTIVE_LOW>;
++		buswidth = <8>;
++		rotation = <0>;
++		bgr;
++	};
++};
